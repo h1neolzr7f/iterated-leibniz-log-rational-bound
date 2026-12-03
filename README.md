@@ -1,14 +1,24 @@
 # Formally Verified Explicit Two-Stage Leibniz-Rule Bound for Higher Derivatives of $(1-u)^n \ln(1-u)/(1-ut)^{n+1}$
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/iterated-leibniz-log-rational-bound/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24773498.svg)](https://doi.org/10.5281/zenodo.24773498)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972)), `zorda` ([ORCID 0009-0003-7762-847X](https://orcid.org/0009-0003-7762-847X)), `Jasm1ne` ([ORCID 0009-0002-4589-3749](https://orcid.org/0009-0002-4589-3749))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 331407](https://mathoverflow.net/questions/331407) (posed by `mamiladi` on 2019-05-13; formalized in Lean 4 as `OMA.S_mo_331407.main` in `lefttosolve2/open-math-agents`)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_331407.lean`](lean/OMAStatements/S_mo_331407.lean) (third-party frozen statement by `lefttosolve2/open-math-agents benchmark`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main : ∀ (n : ℕ) (t u : ℝ),
+    2 ≤ n → 0 < t → t < 1 → 0 < u → u < 1 →
+    |iteratedDeriv n (f n t) u| ≤ bound n t u := by sorry
+```
 
 ## Main Result
 
@@ -29,8 +39,6 @@ $$\bigl|\operatorname{iteratedDeriv}\;n\;(f\;n\;t)\;u\bigr| \le \sum_{i=0}^{n} \
 #    sign law, and 4-way bound comparison across 539 grid points (~0.94s)
 python3 scripts/01_verify_artifact.py lean/mo-331407.lean lean/OMAStatements/S_mo_331407.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -44,6 +52,12 @@ lake exe cache get
 lake build OMAStatements.S_mo_331407
 lake env lean mo-331407.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `literal_note` (Literal Disproof / Technical Note)
+- **Statement Fidelity**: Exact match to OMA.S_mo_331407.main (explicit Leibniz-rule upper bound).
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_331407.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
