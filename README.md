@@ -40,7 +40,7 @@ $$\bigl|\operatorname{iteratedDeriv}\;n\;(f\;n\;t)\;u\bigr| \le \sum_{i=0}^{n} \
 python3 scripts/01_verify_artifact.py lean/mo-331407.lean lean/OMAStatements/S_mo_331407.lean reports/verification_report.json
 
 
-# 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
+# 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 ```
 
